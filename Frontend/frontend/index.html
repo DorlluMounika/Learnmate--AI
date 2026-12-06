@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171735">
+  <title>LearnMate AI | Student Learning Space</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">✦</span><span>LearnMate <b>AI</b><small>YOUR PERSONAL STUDY SPACE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-page="syllabus"><span>▤</span> My Syllabus</button>
+        <button class="nav-link" data-page="assistant"><span>✧</span> AI Doubt Assistant</button>
+        <button class="nav-link" data-page="notes"><span>▧</span> Smart Notes</button>
+        <button class="nav-link" data-page="quiz"><span>◉</span> Practice Quiz</button>
+        <button class="nav-link" data-page="planner"><span>▦</span> Study Planner</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">☼</div><strong>Learning can feel easier.</strong><p>Ask questions, practise, and learn at your own pace.</p></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Learning account</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">LearnMate AI <span>/</span> <strong id="pageName">Home</strong></div>
+        <div class="top-actions"><span class="date-label" id="todayLabel"></span><button class="icon-btn" id="topHome" title="Go to home">⌂</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-copy"><div class="eyebrow"><span class="sparkle">✦</span> YOUR LEARNING COMPANION</div>
+              <h1>Learn without fear.<br><em>Learn with AI.</em></h1>
+              <p>A friendly space to understand difficult topics, organise your syllabus and prepare with confidence.</p>
+              <button class="primary-btn" data-go="assistant">Ask your first question <span>→</span></button>
+            </div>
+            <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book">✧<span>✦</span></div><div class="float-chip chip-one">✎ Study smarter</div><div class="float-chip chip-two">✦ You can do it</div></div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">YOUR SPACE</div><h2>Student dashboard</h2><p>Pick up where you left off.</p></div><span class="today-pill" id="welcomeDate"></span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon lavender">▤</div><div><small>Saved syllabus topics</small><strong id="topicCount">0</strong></div></article>
+            <article class="stat-card"><div class="stat-icon mint">✓</div><div><small>Planner tasks completed</small><strong id="taskCount">0</strong></div></article>
+            <article class="stat-card"><div class="stat-icon peach">◉</div><div><small>Quiz attempts</small><strong id="quizCount">0</strong></div></article>
+          </div>
+          <div class="section-heading compact"><div><h2>What would you like to do?</h2><p>Choose a learning tool to get started.</p></div></div>
+          <div class="feature-grid">
+            <button class="feature-card" data-go="syllabus"><span class="feature-icon lavender">▤</span><strong>My Syllabus</strong><small>Add subjects and topics from your college syllabus.</small><span class="card-arrow">→</span></button>
+            <button class="feature-card" data-go="assistant"><span class="feature-icon blue">✧</span><strong>AI Doubt Assistant</strong><small>Ask questions and get clear, step-by-step explanations.</small><span class="card-arrow">→</span></button>
+            <button class="feature-card" data-go="notes"><span class="feature-icon peach">▧</span><strong>Smart Notes</strong><small>Turn a topic into organised revision notes.</small><span class="card-arrow">→</span></button>
+            <button class="feature-card" data-go="quiz"><span class="feature-icon mint">◉</span><strong>Practice Quiz</strong><small>Test your understanding with multiple-choice questions.</small><span class="card-arrow">→</span></button>
+            <button class="feature-card" data-go="planner"><span class="feature-icon yellow">▦</span><strong>Study Planner</strong><small>Plan small study tasks and track your progress.</small><span class="card-arrow">→</span></button>
+          </div>
+        </section>
+
+        <section class="page" id="page-syllabus">
+          <div class="page-intro"><div class="eyebrow">STAY ORGANISED</div><h1>My Syllabus</h1><p>Keep your subjects and important topics together.</p></div>
+          <div class="content-card">
+            <h2>Add a syllabus topic</h2>
+            <form id="syllabusForm" class="form-grid">
+              <label>Subject<input id="syllabusSubject" required placeholder="e.g. Database Management Systems"></label>
+              <label>Unit / Topic<input id="syllabusTopic" required placeholder="e.g. Normalization"></label>
+              <label class="full">Notes (optional)<textarea id="syllabusNotes" rows="3" placeholder="Add unit number, key points or exam date..."></textarea></label>
+              <button class="primary-btn" type="submit">＋ Save topic</button>
+            </form>
+          </div>
+          <div class="content-card"><div class="card-heading"><div><h2>Saved topics</h2><p>Your list is saved in this browser.</p></div><button class="text-btn" id="clearSyllabus">Clear all</button></div><div id="syllabusList" class="item-list empty-state">No topics added yet. Add your first topic above.</div></div>
+        </section>
+
+        <section class="page" id="page-assistant">
+          <div class="page-intro"><div class="eyebrow">NO DOUBT IS TOO SMALL</div><h1>AI Doubt Assistant</h1><p>Ask in your own words. LearnMate will help you understand.</p></div>
+          <div class="content-card assistant-card">
+            <div class="assistant-welcome"><div class="assistant-avatar">✧</div><div><strong>LearnMate AI</strong><small><span class="online-dot"></span> Ready to help you learn</small></div></div>
+            <label>Subject<input id="askSubject" placeholder="e.g. DBMS, Java, Mathematics"></label>
+            <label>Your question<textarea id="askQuestion" rows="5" placeholder="What would you like explained? Add an example or tell me which part is confusing..."></textarea></label>
+            <div class="form-footer"><span class="hint">Tip: Mention your topic and the level of detail you need.</span><button class="primary-btn" id="askButton">Ask LearnMate <span>→</span></button></div>
+            <div class="response-box" id="askResponse" aria-live="polite"><div class="response-placeholder">✦<p>Your explanation will appear here.</p></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-notes">
+          <div class="page-intro"><div class="eyebrow">REVISION MADE SIMPLE</div><h1>Smart Notes</h1><p>Generate structured notes for a topic you are studying.</p></div>
+          <div class="content-card">
+            <label>Subject<input id="notesSubject" placeholder="e.g. Computer Networks"></label>
+            <label>Topic<input id="notesTopic" placeholder="e.g. OSI Model"></label>
+            <label>What kind of notes?<select id="notesStyle"><option value="detailed">Detailed notes with examples</option><option value="exam">Exam-focused notes</option><option value="quick">Quick revision summary</option></select></label>
+            <button class="primary-btn" id="notesButton">Generate notes <span>→</span></button>
+            <div class="response-box" id="notesResponse"><div class="response-placeholder">▧<p>Your notes will appear here.</p></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-quiz">
+          <div class="page-intro"><div class="eyebrow">PRACTISE AND IMPROVE</div><h1>Practice Quiz</h1><p>Generate a short multiple-choice quiz and check your answers.</p></div>
+          <div class="content-card">
+            <div class="form-grid"><label>Subject<input id="quizSubject" placeholder="e.g. Java"></label><label>Topic<input id="quizTopic" placeholder="e.g. OOP concepts"></label></div>
+            <button class="primary-btn" id="quizGenerate">Create 5-question quiz <span>→</span></button>
+            <div id="quizArea" class="quiz-area"><div class="response-placeholder">◉<p>Your quiz will appear here.</p></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-planner">
+          <div class="page-intro"><div class="eyebrow">SMALL STEPS COUNT</div><h1>Study Planner</h1><p>Create manageable tasks and tick them off as you finish.</p></div>
+          <div class="content-card">
+            <form id="plannerForm" class="planner-form"><label>Study task<input id="taskInput" required placeholder="e.g. Revise DBMS normalization"></label><label>Due date<input id="taskDate" type="date"></label><button class="primary-btn" type="submit">＋ Add task</button></form>
+          </div>
+          <div class="content-card"><div class="card-heading"><div><h2>Your study tasks</h2><p>Completed tasks stay checked until you clear them.</p></div><button class="text-btn" id="clearTasks">Clear completed</button></div><div id="taskList" class="item-list empty-state">No tasks yet. Add one small goal to begin.</div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-intro"><div class="eyebrow">YOUR PREFERENCES</div><h1>Settings</h1><p>Manage your local learning workspace.</p></div>
+          <div class="content-card"><h2>Student profile</h2><label>Display name<input id="studentName" placeholder="Student"></label><button class="primary-btn" id="saveName">Save name</button><p class="settings-note" id="settingsMessage">Your topics and tasks are stored locally in this browser.</p></div>
+          <div class="content-card"><h2>AI connection</h2><p class="muted">AI tools connect to your Java backend at <code>http://localhost:8080/api/ai/ask</code>. Keep your Gemini API key on the Java server, never in this webpage.</p><span class="connection-status" id="connectionStatus">Backend connection is checked when you send a request.</span></div>
+        </section>
+      </div>
+      <footer class="footer">Made for students, with curiosity and care. <span>LearnMate AI</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="javascript.js"></script>
+</body>
+</html>
